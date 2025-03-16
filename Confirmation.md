@@ -59,11 +59,6 @@ $form = new CustomForm('Settings');
 $input = new Input('Enter new username', 'Your username here', 'JohnDoe');
 $form->addElement($input);
 
-// Add a toggle element with confirmation.
-$toggle = new Toggle('Enable Notifications', false);
-$toggle->confirm('Are you sure you want to enable notifications?');
-$form->addElement($toggle);
-
 // Set a response listener.
 $form->onResponse(function(CustomFormResponse $response): void {
     $player = $response->getPlayer();
