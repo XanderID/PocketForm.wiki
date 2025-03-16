@@ -7,16 +7,14 @@
 First, import the `PocketFormHelper` class and then use it as shown in the example:
 
 ```php
-// Create a SimpleForm with a title, a body, and button options.
-
 use XanderID\PocketForm\PocketFormHelper;
 use XanderID\PocketForm\simple\SimpleFormResponse;
 use pocketmine\player\Player;
 
 $form = PocketFormHelper::menu(
-    'Main Menu',
-    'Please select an option:',
-    ['Play', 'Settings', 'Exit'],
+    'Main Menu', // Title
+    'Please select an option:', // Content
+    ['Play', 'Settings', 'Exit'], // Options
     function (SimpleFormResponse $response) {
         $player = $response->getPlayer();
         // Process the selected button (retrieve via $response->getSelected())
@@ -43,14 +41,14 @@ public function serverSettings(Player $player){
 }
 
 $form = PocketFormHelper::menu(
-    'Main Menu',
-    'Please select an option:',
-    ['Play', 'Settings', 'Exit'],
+    'Main Menu', // Title
+    'Please select an option:', // Content
+    ['Play', 'Settings', 'Exit'], // Options
     Utils::createMenuCall([
         fn(Player $player) => $this->serverList($player),
         fn(Player $player) => $this->serverSettings($player)
         // Since the third element in the array is 'Exit', nothing needs to be added.
-    ])
+    ]) // Options Callback
 );
 
 // Send the form to the player.
