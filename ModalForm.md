@@ -31,6 +31,8 @@ $form = PocketFormHelper::confirm(
 $player->sendForm($form);
 ```
 
+---
+
 ## Using Instance
 
 You can also create a ModalForm by instantiating it. For example:
