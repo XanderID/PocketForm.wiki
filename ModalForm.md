@@ -66,7 +66,3 @@ $form->onResponse(function(ModalFormResponse $response): void {
 // Send the form to the player.
 $player->sendForm($form);
 ```
-
----
-
-These examples demonstrate how to create a ModalForm using both helper methods and direct instance creation. Customize the button texts and messages as needed to fit your application's requirements.
